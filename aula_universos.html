@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Esfera com Textura em A-Frame</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+
+    <a-scene>
+            <a-sky src="space.jpg" rotation="0 -90 0"></a-sky>
+
+ <a-camera>
+            <a-cursor 
+            id="cursor"
+                raycaster="objects: .clickable"
+                animation__click="property: scale; from: 0.1 0.1 0.1; to: 1 1 1; startEvents: click"
+                animation__fusing="property: scale; from: 1 1 1; to: 0.1 0.1 0.1; startEvents: fusing; dur: 1500"
+                event-set__mouseenter="_event: mouseenter; color: #00FF00"
+                event-set__mouseleave="_event: mouseleave; color: #FFFFFF">
+            </a-cursor>
+        </a-camera>
+
+
+        <a-assets>
+            <img id="texture-terra" src="jupiter_textura.jpg">
+            <a-asset-item id="saturno_objeto" src="Saturn_1_120536.glb"></a-asset-item>
+            <a-asset-item id="sat_objeto" src="13906_Saturn_v1_l3.obj"></a-asset-item>
+            <a-asset-item id="sat_objeto_mtl" src="13906_Saturn_v1_l3.mtl"></a-asset-item>
+        </a-assets>
+
+
+<a-entity 
+    obj-model="obj: #sat_objeto; mtl: #sat_objeto_mtl"
+    position="0 0.5 -2"
+    scale="0.5 0.5 0.5"
+></a-entity>
+
+<a-entity 
+            gltf-model="#saturno_objeto"
+            position="-5 1.5 -5"
+            rotation="0 45 0"
+            scale="1 1 1"
+        ></a-entity>
+        
+        
+        <a-sphere 
+            position="0 1.5 -5" 
+            radius="1.25" 
+            material="src: #texture-terra; repeat: 1 1"
+            rotation="0 0 0"
+            animation="
+                property: rotation; 
+                to: 0 360 0; 
+                loop: true; 
+                dur: 10000;
+                easing: linear"
+        ></a-sphere>
+        
+        
+<!--
+        <a-plane 
+            position="0 0 -4" 
+            rotation="-90 0 0" 
+            width="10" 
+            height="10" 
+            color="#7BC8A4"
+            shadow
+        ></a-plane>
+       -->
+
+        <a-entity light="type: ambient; color: #BBB"></a-entity>
+        <a-entity light="type: directional; color: #FFF; intensity: 0.6" position="-0.5 1 1"></a-entity>
+
+        <a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
+        
+    </a-scene>
+
+</body>
+</html>
